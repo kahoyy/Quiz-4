@@ -89,7 +89,10 @@ def signin_view(request):
     return render(request, 'auth/signin.html')
 
 def profile_create_view(request):
-    pass
+    if not request.user.is_authenticated:
+        return render(request, 'auth/profile_create.html')
+    else:
+        return render(request, 'auth/profile_view.html')
 def profile_view(request):
     if not request.user.is_authenticated:
         messages.error(request, 'Please sign in first.')
@@ -120,3 +123,4 @@ def profile_view(request):
 def logout_view(request):
     logout(request)
     return redirect('auth:signin')
+
